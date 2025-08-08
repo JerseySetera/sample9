@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oliesug.nu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+        .cta-banner {
+            background-color: #3b82f6; /* A shade of blue */
+            color: white;
+            animation: slide-in 10s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        @keyframes slide-in {
+            0% { transform: translateY(-100%); }
+            10% { transform: translateY(0); }
+            90% { transform: translateY(0); }
+            100% { transform: translateY(-100%); }
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+
+    <div class="cta-banner fixed top-0 w-full text-center py-2 z-50">
+        <span class="mr-2">Call-to-action Text (Rotating)</span>
+        <span class="font-bold">+45 29 27 08 18</span>
+    </div>
+
+    <header class="sticky top-0 z-40 bg-white shadow-md pt-10">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <button id="mobile-menu-button" class="md:hidden p-2 text-gray-600 focus:outline-none" aria-label="Toggle mobile menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+                <div class="font-bold text-xl text-gray-900">Oliesug</div>
+            </div>
+            <nav class="hidden md:flex flex-grow justify-center space-x-6">
+                <a href="#home" class="nav-link text-gray-600 hover:text-gray-900">Home</a>
+                <a href="#products-overview" class="nav-link text-gray-600 hover:text-gray-900">Products</a>
+                <a href="#about" class="nav-link text-gray-600 hover:text-gray-900">About</a>
+                <a href="#contact" class="nav-link text-gray-600 hover:text-gray-900">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <div id="search-bar-desktop" class="relative hidden md:block">
+                    <input type="text" placeholder="Search" class="w-full p-2 pl-10 border border-gray-300 rounded-full">
+                    <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                        <svg class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                </div>
+                <button id="search-button-mobile" class="p-2 text-gray-600 hover:text-gray-900 focus:outline-none md:hidden">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg py-2">
+            <a href="#home" class="nav-link block px-4 py-2 text-gray-600 hover:bg-gray-100">Home</a>
+            <a href="#products-overview" class="nav-link block px-4 py-2 text-gray-600 hover:bg-gray-100">Products</a>
+            <a href="#about" class="nav-link block px-4 py-2 text-gray-600 hover:bg-gray-100">About</a>
+            <a href="#contact" class="nav-link block px-4 py-2 text-gray-600 hover:bg-gray-100">Contact</a>
+        </div>
+        <div id="search-bar-mobile" class="hidden container mx-auto px-4 py-2">
+            <div class="relative">
+                <input type="text" placeholder="Search" class="w-full p-2 pl-10 border border-gray-300 rounded-full">
+                <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                    <svg class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4">
+        <div id="home-page" class="page-content active min-h-screen">
+            <section class="text-center py-16">
+                <h1 class="text-5xl font-bold">Oliesug</h1>
+                <p class="mt-4 text-xl text-gray-600">A text about what we can do</p>
+                <div class="mt-8 space-x-4">
+                    <a href="#products-overview" class="bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 transition nav-link" onclick="handleButtonClick('See Products')">See Products</a>
+                    <a href="#contact" class="bg-gray-200 text-gray-800 py-3 px-6 rounded-md hover:bg-gray-300 transition nav-link" onclick="handleButtonClick('Contact Us')">Contact us</a>
+                </div>
+            </section>
+            <section class="py-12 md:flex md:items-center md:space-x-8">
+                <div class="md:w-1/2"><div class="w-full h-64 bg-gray-200 flex items-center justify-center">Image</div></div>
+                <div class="md:w-1/2 mt-8 md:mt-0">
+                    <h2 class="text-3xl font-bold">Something more about us</h2>
+                    <p class="mt-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque. Praesent justo ante, tristique a libero quis, dignissim consequat est.</p>
+                </div>
+            </section>
+            <section class="py-12 text-center">
+                <h3 class="text-2xl font-bold">Trust text</h3>
+                <p class="mt-4 max-w-2xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque. Praesent justo ante, tristique a libero quis, dignissim consequat est.</p>
+                <div class="mt-8 flex justify-center space-x-8">
+                    <div class="w-24 h-24 bg-gray-200 flex items-center justify-center">Company logo</div>
+                    <div class="w-24 h-24 bg-gray-200 flex items-center justify-center">Company logo</div>
+                    <div class="w-24 h-24 bg-gray-200 flex items-center justify-center">Company logo</div>
+                </div>
+            </section>
+            <section class="py-12">
+                <h2 class="text-3xl font-bold text-center">Our products</h2>
+                <p class="mt-2 text-center text-gray-600">Aliquam sed sapien sapien. Interdum et malesuada fames ac ante ipsum primis in faucibus.</p>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Product category</div><h3 class="mt-4 text-xl font-semibold">Something about category</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo.</p><button class="mt-4 text-blue-600 hover:underline" onclick="handleButtonClick('Read more')">Read more</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Product category</div><h3 class="mt-4 text-xl font-semibold">Something about category</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo.</p><button class="mt-4 text-blue-600 hover:underline" onclick="handleButtonClick('Read more')">Read more</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Product category</div><h3 class="mt-4 text-xl font-semibold">Something about category</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo.</p><button class="mt-4 text-blue-600 hover:underline" onclick="handleButtonClick('Read more')">Read more</button></div>
+                </div>
+                <div class="text-center mt-8"><a href="#products-overview" class="bg-gray-200 text-gray-800 py-3 px-6 rounded-md hover:bg-gray-300 transition nav-link" onclick="handleButtonClick('See All Categories')">See all categories</a></div>
+            </section>
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                    <div>
+                        <h2 class="text-3xl font-bold">Contact us</h2>
+                        <p class="text-gray-600 max-w-lg mt-2">Duis in vestibulum leo. Fusce sit amet sapien at nibh lacinia fermentum ut at mauris. Integer fermentum lacinia elit, et imperdiet enim consectetur eget.</p>
+                    </div>
+                    <a href="#contact" class="bg-white text-gray-800 border border-gray-300 py-3 px-6 rounded-md hover:bg-gray-200 transition nav-link" onclick="handleButtonClick('Contact from homepage')">Contact</a>
+                </div>
+            </section>
+        </div>
+
+        <div id="products-overview-page" class="page-content min-h-screen">
+            <section class="text-center py-16">
+                <h1 class="text-5xl font-bold">Products</h1>
+                <p class="mt-4 text-xl text-gray-600">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo. Integer convallis congue varius. Proin sed bibendum nulla. Aenean id bibendum lorem. Nam placerat metus eget ullamcorper posuere.</p>
+            </section>
+            <section class="py-12 bg-gray-100 text-center">
+                <h2 class="text-2xl font-bold">Do you know exactly what you want?</h2>
+                <button class="mt-4 bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 transition" onclick="handleButtonClick('Download product catalog')">Download product catalog</button>
+            </section>
+            <section class="py-12">
+                <h2 class="text-3xl font-bold text-center">Selected Categories</h2>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Category</div><h3 class="mt-4 text-xl font-semibold">Spill trays</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo. Integer convallis congue varius. Proin sed bibendum nulla. Aenean id bibendum lorem. Nam placerat metus eget ullamcorper posuere.</p><h4 class="mt-4 font-semibold">Applications</h4><ul class="list-disc list-inside mt-2 text-gray-600 text-sm"><li>Thing 1</li><li>Thing 2</li><li>Thing 3</li><li>Thing 4</li></ul><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Category</div><h3 class="mt-4 text-xl font-semibold">Granules</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo. Integer convallis congue varius. Proin sed bibendum nulla. Aenean id bibendum lorem. Nam placerat metus eget ullamcorper posuere.</p><h4 class="mt-4 font-semibold">Applications</h4><ul class="list-disc list-inside mt-2 text-gray-600 text-sm"><li>Thing 1</li><li>Thing 2</li><li>Thing 3</li><li>Thing 4</li></ul><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Category</div><h3 class="mt-4 text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo. Integer convallis congue varius. Proin sed bibendum nulla. Aenean id bibendum lorem. Nam placerat metus eget ullamcorper posuere.</p><h4 class="mt-4 font-semibold">Applications</h4><ul class="list-disc list-inside mt-2 text-gray-600 text-sm"><li>Thing 1</li><li>Thing 2</li><li>Thing 3</li><li>Thing 4</li></ul><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                </div>
+            </section>
+            <section class="py-12">
+                <h2 class="text-3xl font-bold text-center">All Categories</h2>
+                <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><h3 class="text-xl font-semibold">Category</h3><p class="mt-2 text-gray-600 text-sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque.</p><button class="mt-4 text-blue-600 hover:underline modal-open" onclick="handleButtonClick('See Products')">See Products</button></div>
+                </div>
+            </section>
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                    <div>
+                        <h2 class="text-3xl font-bold">Contact us</h2>
+                        <p class="text-gray-600 max-w-lg mt-2">Duis in vestibulum leo. Fusce sit amet sapien at nibh lacinia fermentum ut at mauris. Integer fermentum lacinia elit, et imperdiet enim consectetur eget.</p>
+                    </div>
+                    <a href="#contact" class="bg-white text-gray-800 border border-gray-300 py-3 px-6 rounded-md hover:bg-gray-200 transition nav-link" onclick="handleButtonClick('Contact from products-overview')">Contact</a>
+                </div>
+            </section>
+        </div>
+
+        <div id="category-page" class="page-content min-h-screen">
+            <section class="text-center py-16">
+                <h1 class="text-5xl font-bold">Spill trays</h1>
+                <p class="mt-4 text-xl text-gray-600">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo. Integer convallis congue varius. Proin sed bibendum nulla. Aenean id bibendum lorem. Nam placerat metus eget ullamcorper posuere.</p>
+            </section>
+            <section class="py-8">
+                <h2 class="text-2xl font-bold text-center">Subcategories</h2>
+                <div class="mt-4 flex flex-wrap justify-center gap-4">
+                    <button class="px-4 py-2 bg-gray-200 rounded-md" onclick="handleButtonClick('Steel Spill Trays')">Steel Spill Trays Category 1</button>
+                    <button class="px-4 py-2 bg-gray-200 rounded-md" onclick="handleButtonClick('Category 1')">Category 1</button>
+                    <button class="px-4 py-2 bg-gray-200 rounded-md" onclick="handleButtonClick('Category 1')">Category 1</button>
+                </div>
+            </section>
+            <section class="py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Product</div><h3 class="mt-4 text-xl font-semibold">Product Title</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo.</p><p class="mt-2 text-gray-600 text-sm">Dimensions: Thing 1, Thing 2, Thing 3, Thing 4</p><button class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition" onclick="handleButtonClick('Get an offer')">Get an offer</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Product</div><h3 class="mt-4 text-xl font-semibold">Product Title</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo.</p><p class="mt-2 text-gray-600 text-sm">Dimensions: Thing 1, Thing 2, Thing 3, Thing 4</p><button class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition" onclick="handleButtonClick('Get an offer')">Get an offer</button></div>
+                    <div class="p-6 border rounded-lg shadow-sm"><div class="w-full h-48 bg-gray-200 flex items-center justify-center">Product</div><h3 class="mt-4 text-xl font-semibold">Product Title</h3><p class="mt-2 text-gray-600 text-sm">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo.</p><p class="mt-2 text-gray-600 text-sm">Dimensions: Thing 1, Thing 2, Thing 3, Thing 4</p><button class="mt-4 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition" onclick="handleButtonClick('Get an offer')">Get an offer</button></div>
+                </div>
+            </section>
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                    <div>
+                        <h2 class="text-3xl font-bold">Contact us</h2>
+                        <p class="text-gray-600 max-w-lg mt-2">Duis in vestibulum leo. Fusce sit amet sapien at nibh lacinia fermentum ut at mauris. Integer fermentum lacinia elit, et imperdiet enim consectetur eget.</p>
+                    </div>
+                    <a href="#contact" class="bg-white text-gray-800 border border-gray-300 py-3 px-6 rounded-md hover:bg-gray-200 transition nav-link" onclick="handleButtonClick('Contact from category')">Contact</a>
+                </div>
+            </section>
+        </div>
+
+        <div id="contact-page" class="page-content min-h-screen">
+            <section class="py-16 text-center">
+                <h1 class="text-5xl font-bold">Contact Us</h1>
+                <div class="mt-8 flex flex-col md:flex-row justify-center space-y-8 md:space-y-0 md:space-x-8">
+                    <div class="flex flex-col items-center space-y-4">
+                        <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.956.634l.87 2.18a1 1 0 01-.188 1.096L8.438 8.65a1 1 0 00-.012 1.34L9.88 11.2a1 1 0 001.34-.012l1.03-1.03a1 1 0 011.096-.188l2.18.87A1 1 0 0121 16.72V20a2 2 0 01-2 2H5a2 2 0 01-2-2v-3.28a1 1 0 01.634-.956l2.18-.87a1 1 0 011.096.188z"></path></svg>
+                        <div>
+                            <h3 class="text-xl font-semibold">Phone</h3>
+                            <p class="mt-2">+45 2927 0818</p>
+                            <p class="text-sm text-gray-600">Weekdays 9-17</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center space-y-4">
+                        <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <div>
+                            <h3 class="text-xl font-semibold">Email</h3>
+                            <p class="mt-2">info@oliesug.nu</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center space-y-4">
+                        <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <div>
+                            <h3 class="text-xl font-semibold">Warehouse</h3>
+                            <p class="mt-2">Address</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center space-y-4">
+                        <svg class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2-2m-2 2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        <div>
+                            <h3 class="text-xl font-semibold">Office</h3>
+                            <p class="mt-2">Address</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="py-12 max-w-2xl mx-auto">
+                <p class="text-center text-lg text-gray-600">We always reply within 2 working days</p>
+                <form class="mt-8 space-y-6" onsubmit="handleFormSubmit(event)">
+                    <div><label for="name" class="sr-only">Name</label><input type="text" id="name" placeholder="Name" class="w-full p-3 border border-gray-300 rounded-md"></div>
+                    <div><label for="email" class="sr-only">Email</label><input type="email" id="email" placeholder="Email" class="w-full p-3 border border-gray-300 rounded-md"></div>
+                    <div><label for="phone" class="sr-only">Phone</label><input type="tel" id="phone" placeholder="Phone" class="w-full p-3 border border-gray-300 rounded-md"></div>
+                    <div><label for="message" class="sr-only">Message</label><textarea id="message" rows="5" placeholder="Message" class="w-full p-3 border border-gray-300 rounded-md"></textarea></div>
+                    <div class="text-center"><button type="submit" class="w-full bg-blue-600 text-white py-3 px-6 rounded-md hover:bg-blue-700 transition">Send Message</button></div>
+                </form>
+            </section>
+        </div>
+
+        <div id="about-page" class="page-content min-h-screen">
+            <section class="text-center py-16">
+                <h1 class="text-5xl font-bold">About Oliesug</h1>
+                <p class="mt-4 text-xl text-gray-600 max-w-4xl mx-auto">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque. Praesent justo ante, tristique a libero quis, dignissim consequat est. Curabitur bibendum viverra ante, ut vestibulum eros tincidunt sed.</p>
+            </section>
+            <section class="py-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div><div class="w-32 h-32 mx-auto rounded-full bg-gray-200 flex items-center justify-center">Person</div><h3 class="mt-4 text-xl font-semibold">Name</h3><p class="text-gray-600">Job Title</p><p class="text-blue-600 mt-2">info@oliesug.nu</p><p class="text-blue-600">+45 2927 0818</p></div>
+                    <div><div class="w-32 h-32 mx-auto rounded-full bg-gray-200 flex items-center justify-center">Person</div><h3 class="mt-4 text-xl font-semibold">Name</h3><p class="text-gray-600">Job Title</p><p class="text-blue-600 mt-2">info@oliesug.nu</p><p class="text-blue-600">+45 2927 0818</p></div>
+                    <div><div class="w-32 h-32 mx-auto rounded-full bg-gray-200 flex items-center justify-center">Person</div><h3 class="mt-4 text-xl font-semibold">Name</h3><p class="text-gray-600">Job Title</p><p class="text-blue-600 mt-2">info@oliesug.nu</p><p class="text-blue-600">+45 2927 0818</p></div>
+                </div>
+            </section>
+            <section class="py-16 bg-white">
+                <div class="container mx-auto px-4 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
+                    <div>
+                        <h2 class="text-3xl font-bold">Contact us</h2>
+                        <p class="text-gray-600 max-w-lg mt-2">Duis in vestibulum leo. Fusce sit amet sapien at nibh lacinia fermentum ut at mauris. Integer fermentum lacinia elit, et imperdiet enim consectetur eget.</p>
+                    </div>
+                    <a href="#contact" class="bg-white text-gray-800 border border-gray-300 py-3 px-6 rounded-md hover:bg-gray-200 transition nav-link" onclick="handleButtonClick('Contact from about')">Contact</a>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <div id="product-modal" class="modal-overlay hidden">
+        <div class="modal-content text-center">
+            <button id="modal-close" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 cursor-pointer">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="w-full h-64 bg-gray-200 flex items-center justify-center">
+                        <span class="text-lg font-bold">Category</span>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold">Product</h2>
+                    <p class="mt-4 text-gray-600">Pellentesque molestie, lacus vel aliquam auctor, mauris nisi fermentum ex, eu semper ex eros ut justo. Integer convallis congue varius. Proin sed bibendum nulla. Aenean id bibendum lorem. Nam placerat metus eget ullamcorper posuere.</p>
+                    <h3 class="mt-4 font-semibold">Dimensions</h3>
+                    <ul class="list-disc list-inside mt-2 text-gray-600 text-sm">
+                        <li>Thing 1</li>
+                        <li>Thing 2</li>
+                        <li>Thing 3</li>
+                        <li>Thing 4</li>
+                    </ul>
+                    <div class="flex items-center justify-center mt-6">
+                        <span class="text-blue-600 cursor-pointer hover:underline">Read more</span>
+                        <button class="ml-4 bg-gray-200 text-gray-800 py-2 px-4 rounded-md hover:bg-gray-300 transition" onclick="handleButtonClick('Get an offer')">Get an offer</button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-8">
+                <div class="md:w-1/2">
+                    <p class="text-left text-sm text-gray-600">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi tempor eleifend nisi, ut pulvinar neque. Praesent justo ante, tristique a libero quis, dignissim consequat est. Curabitur bibendum viverra ante, ut vestibulum eros tincidunt sed. In ut tincidunt odio, quis scelerisque arcu. Vivamus tempus pretium ipsum. Nullam a tortor fermentum, ultricies turpis sit amet, ornare nulla. Curabitur lacinia vestibulum turpis, sed eleifend dui ornare sed</p>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="w-full h-64 bg-gray-200 flex items-center justify-center">
+                        <span class="text-lg font-bold">Video</span>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="mt-4 text-blue-600 hover:underline block" onclick="handleButtonClick('Hent Datablad')">Download Data Sheet</a>
+        </div>
+    </div>
+
+
+    <footer class="bg-gray-900 text-white py-12 mt-12">
+        <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div><div class="font-bold text-xl">Oliesug ApS</div><div class="mt-4 w-16 h-16 bg-gray-700 flex items-center justify-center">Logo</div><p class="mt-4">Address 1</p><p>Address 2</p><p class="mt-2">Phone number</p></div>
+            <div><h3 class="text-lg font-semibold">Products</h3><ul class="mt-4 space-y-2"><li><a href="#products-overview" class="nav-link hover:underline">Category 1</a></li><li><a href="#products-overview" class="nav-link hover:underline">Category 2</a></li><li><a href="#products-overview" class="nav-link hover:underline">Category 3</a></li></ul></div>
+            <div><h3 class="text-lg font-semibold">Links</h3><ul class="mt-4 space-y-2"><li><a href="#about" class="nav-link hover:underline">About</a></li><li><a href="#contact" class="nav-link hover:underline">Contact</a></li></ul></div>
+            <div><h3 class="text-lg font-semibold">Contact</h3><p class="mt-4">Duis in vestibulum leo. Fusce sit amet sapien at nibh lacinia fermentum ut at mauris.</p><p class="mt-2">Integer fermentum lacinia elit, et imperdiet enim consectetur eget.</p><div class="mt-4 flex space-x-4"><a href="#" class="text-white hover:text-gray-400">in</a><a href="#" class="text-white hover:text-gray-400">X</a></div></div>
+        </div>
+    </footer>
+
+    <script>
+        function handleButtonClick(buttonName) {
+            console.log(`${buttonName} button was clicked.`);
+        }
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            console.log('Form was submitted.');
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const message = document.getElementById('message').value;
+            console.log({ name, email, phone, message });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const searchButtonMobile = document.getElementById('search-button-mobile');
+            const searchBarMobile = document.getElementById('search-bar-mobile');
+            const modalOverlay = document.getElementById('product-modal');
+            const modalCloseButton = document.getElementById('modal-close');
+            const modalOpenButtons = document.querySelectorAll('.modal-open');
+
+            function showPage(pageId) {
+                pages.forEach(page => { page.classList.remove('active'); });
+                document.getElementById(pageId).classList.add('active');
+            }
+
+            function showModal() {
+                modalOverlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden'; // Prevents scrolling behind the modal
+            }
+
+            function hideModal() {
+                modalOverlay.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Re-enables scrolling
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = e.target.getAttribute('href').substring(1);
+                    showPage(pageId + '-page');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuButton.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            });
+
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true' || false;
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            searchButtonMobile.addEventListener('click', () => {
+                searchBarMobile.classList.toggle('hidden');
+            });
+
+            modalOpenButtons.forEach(button => {
+                button.addEventListener('click', showModal);
+            });
+
+            modalCloseButton.addEventListener('click', hideModal);
+
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) {
+                    hideModal();
+                }
+            });
+
+            showPage('home-page');
+        });
+    </script>
+</body>
+</html>
